@@ -21,12 +21,15 @@ Jobs in a workflow run cannot reach each other, so ci-queue normally needs a Red
 
 The test suite is fake: 60 tests in 12 files that sleep for 160 seconds in total, so that only its timing matters.
 
-<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 181s in one job, and 87s with ci-queue on 3 workers." width="640">
+<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 181s in one job, 90s with parallel_tests-ci on 3 shards, and 100s with ci-queue on 3 workers." width="640">
 
 | Workflow | Jobs | Wall Time |
 | --- | --- | --- |
 | [Baseline](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534043735), `rake test` in one job | 1 | 3m01s |
-| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534669424), 3 workers and a queue job | 4 | 1m27s |
+| [parallel_tests-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47536300141), 3 shards and a planning job | 4 | 1m30s |
+| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47536227541), 3 workers and a queue job | 4 | 1m40s |
+
+The [parallel_tests-ci](https://github.com/dblock/parallel_tests-ci) run is from the [dblock/parallel-tests-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/parallel-tests-ci) branch, which splits the test files into 3 fixed shards before the tests start. It is a cold run that groups files by size, because parallel_tests-ci only records timing history on the default branch.
 
 ## Usage
 

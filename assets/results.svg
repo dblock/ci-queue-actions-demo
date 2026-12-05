@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title">
-  <title id="title">Workflow wall time for the demo's 60 tests, one run each: 181s in one job, and 87s with ci-queue on 3 workers.</title>
-  <rect width="640" height="190" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 224" width="640" height="224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">Workflow wall time for the demo's 60 tests, one run each: 181s in one job, 90s with parallel_tests-ci on 3 shards, and 100s with ci-queue on 3 workers.</title>
+  <rect width="640" height="224" fill="#ffffff"/>
 
   <text x="24" y="34" font-size="18" font-weight="700" fill="#1f2328">Demo Workflow Wall Time</text>
   <text x="24" y="54" font-size="11.5" fill="#57606a">One run each, from the workflow run's creation to its completion</text>
 
   <!-- The grid: two pixels a second. -->
   <g stroke="#eaeef2" stroke-width="1.5">
-    <path d="M 168 78 V 150"/>
-    <path d="M 288 78 V 150"/>
-    <path d="M 408 78 V 150"/>
-    <path d="M 528 78 V 150"/>
+    <path d="M 168 78 V 184"/>
+    <path d="M 288 78 V 184"/>
+    <path d="M 408 78 V 184"/>
+    <path d="M 528 78 V 184"/>
   </g>
   <g font-size="11" fill="#57606a" text-anchor="middle">
-    <text x="168" y="170">0</text>
-    <text x="288" y="170">1m</text>
-    <text x="408" y="170">2m</text>
-    <text x="528" y="170">3m</text>
+    <text x="168" y="204">0</text>
+    <text x="288" y="204">1m</text>
+    <text x="408" y="204">2m</text>
+    <text x="528" y="204">3m</text>
   </g>
 
   <!-- One job. -->
@@ -24,8 +24,13 @@
   <rect x="168" y="87" width="362" height="18" rx="4" fill="#4b5563"/>
   <text x="538" y="101" font-size="12" font-weight="700" fill="#1f2328">181s</text>
 
+  <!-- parallel_tests-ci. -->
+  <text x="24" y="134" font-size="13" fill="#1f2328">parallel_tests-ci, 3 shards</text>
+  <rect x="168" y="121" width="180" height="18" rx="4" fill="#9ca3af"/>
+  <text x="356" y="135" font-size="12" font-weight="700" fill="#1f2328">90s</text>
+
   <!-- ci-queue. -->
-  <text x="24" y="134" font-size="13" fill="#1f2328">ci-queue, 3 workers</text>
-  <rect x="168" y="121" width="174" height="18" rx="4" fill="#2da44e"/>
-  <text x="350" y="135" font-size="12" font-weight="700" fill="#1f2328">87s</text>
+  <text x="24" y="168" font-size="13" fill="#1f2328">ci-queue, 3 workers</text>
+  <rect x="168" y="155" width="200" height="18" rx="4" fill="#2da44e"/>
+  <text x="376" y="169" font-size="12" font-weight="700" fill="#1f2328">100s</text>
 </svg>
