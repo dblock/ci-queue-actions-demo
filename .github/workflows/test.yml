@@ -7,61 +7,12 @@ on:
 permissions:
   actions: read
   contents: read
-  id-token: write
-
-env:
-  BUILD: ${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
-  queue:
-    name: Queue
-    runs-on: ubuntu-latest
-    services:
-      valkey:
-        image: valkey/valkey
-        ports: ['6379:6379']
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '4.0'
-          bundler-cache: true
-      - name: Host the Queue
-        id: host
-        run: bundle exec ci-queue-actions host redis://localhost:6379
-      - name: Publish the Address
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ steps.host.outputs.name }}
-          path: ${{ steps.host.outputs.path }}
-      - name: Wait for the Workers
-        run: bundle exec minitest-queue --queue redis://localhost:6379 --build "$BUILD" --timeout 600 report
-      - name: Keep the Queue Until the Workers Finish
-        if: always()
-        run: bundle exec ci-queue-actions wait
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - name: Show the Log
-        if: always()
-        run: cat "$RUNNER_TEMP/ci-queue-actions.log"
-
   test:
-    name: Worker ${{ matrix.entry.worker }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        entry:
-          - { worker: 1 }
-          - { worker: 2 }
-          - { worker: 3 }
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '4.0'
-          bundler-cache: true
-      - name: Run Tests From the Queue
-        run: bundle exec minitest-queue --queue actions:// --build "$BUILD" --worker ${{ matrix.entry.worker }} --timeout 600 run -Itest test/*_test.rb
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+    name: Test
+    uses: dblock/parallel_tests-ci/.github/workflows/minitest.yml@v0.3.0
+    with:
+      shards: 3
+      ruby-version: '4.0'
+      pattern: test/*_test.rb
