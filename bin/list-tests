@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Prints every test of the suite as file:name, one per line.
+grep -H -o 'def test_[A-Za-z0-9_]*' test/*_test.rb | sed 's/:def /:/'

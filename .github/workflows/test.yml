@@ -17,7 +17,7 @@ jobs:
       - name: Queue the Tests
         uses: dblock/bored-ci/coordinator@v0
         with:
-          list: find test -name '*_test.rb' | sort
+          list: bin/list-tests
           workers: 3
           batch: time
 
@@ -40,4 +40,4 @@ jobs:
       - name: Run Tests From the Queue
         uses: dblock/bored-ci/worker@v0
         with:
-          run: bundle exec ruby -Itest -e 'ARGV.each { |file| require File.expand_path(file) }'
+          run: bundle exec bin/run-tests
