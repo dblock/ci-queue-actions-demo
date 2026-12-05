@@ -15,11 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Queue the Tests
-        uses: dblock/bored-ci/coordinator@v0
+        uses: dblock/bored-ci@dblock/demo-build
         with:
-          list: bin/list-tests
-          workers: 3
-          batch: time
+          list: tests
 
   worker:
     name: Worker ${{ matrix.entry.worker }}
@@ -38,6 +36,6 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - name: Run Tests From the Queue
-        uses: dblock/bored-ci/worker@v0
+        uses: dblock/bored-ci@dblock/demo-build
         with:
-          run: bundle exec bin/run-tests
+          serve: minitest

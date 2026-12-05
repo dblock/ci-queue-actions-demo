@@ -1,8 +1,0 @@
-#!/usr/bin/env ruby
-# frozen_string_literal: true
-
-# Runs the tests given as file:name arguments in one Minitest process.
-$LOAD_PATH.unshift File.expand_path('../test', __dir__)
-tests = ARGV.map { |task| task.split(':', 2) }
-tests.map(&:first).uniq.each { |file| require File.expand_path(file) }
-ARGV.replace(['--name', "/\\A(#{tests.map { |_, name| Regexp.escape(name) }.join('|')})\\z/"])
