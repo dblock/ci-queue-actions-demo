@@ -19,17 +19,17 @@ Jobs in a workflow run cannot reach each other, so ci-queue normally needs a Red
 
 ## Results
 
-The test suite is fake: 60 tests in 12 files that sleep for 160 seconds in total, so that only its timing matters.
+The test suite is fake: 60 tests in 12 files that sleep for 180 seconds in total, so that only its timing matters. It is skewed on purpose: one file holds half of the run time in five 18-second tests, another holds 40 seconds, and the tests of the other ten files take a second each.
 
-<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 181s in one job, 90s with parallel_tests-ci on 3 shards, and 100s with ci-queue on 3 workers." width="640">
+<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 198s in one job, 173s with parallel_tests-ci on 3 shards, and 100s with ci-queue on 3 workers." width="640">
 
-| Workflow | Jobs | Wall Time |
-| --- | --- | --- |
-| [Baseline](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534043735), `rake test` in one job | 1 | 3m01s |
-| [parallel_tests-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47536300141), 3 shards and a planning job | 4 | 1m30s |
-| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47536227541), 3 workers and a queue job | 4 | 1m40s |
+| Workflow | Branch | Jobs | Wall Time |
+| --- | --- | --- | --- |
+| [One job](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541417653), `rake test` | [dblock/serial](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/serial) | 1 | 3m18s |
+| [parallel_tests-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541416831), 3 shards and a planning job | [dblock/parallel-tests-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/parallel-tests-ci) | 4 | 2m53s |
+| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541400827), 3 workers and a queue job | [main](https://github.com/dblock/ci-queue-actions-demo/tree/main) | 4 | 1m40s |
 
-The [parallel_tests-ci](https://github.com/dblock/parallel_tests-ci) run is from the [dblock/parallel-tests-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/parallel-tests-ci) branch, which splits the test files into 3 fixed shards before the tests start. It is a cold run that groups files by size, because parallel_tests-ci only records timing history on the default branch.
+[parallel_tests-ci](https://github.com/dblock/parallel_tests-ci) assigns whole files to shards before the tests start. Its run here is a cold one that groups files by size, because it only records timing history on the default branch, and it put both slow files in the same shard, which ran 141 seconds of tests. Timing history would separate them, but the slow file cannot be split, so no assignment of files gets a shard under 90 seconds of tests. ci-queue hands out single tests as workers ask for them, so the five long tests spread over the 3 workers without any history.
 
 ## Usage
 
