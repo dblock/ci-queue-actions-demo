@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">A queue job runs Valkey and opens a Pinggy TCP tunnel, uploads a workflow artifact named after the tunnel's address, and the workers list the artifacts, connect through the tunnel with an OIDC token, and reserve tests.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <!-- The workflow run. -->
+  <rect x="22" y="150" width="956" height="402" rx="10" fill="#fafbfc" stroke="#d0d7de" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <text x="966" y="539" text-anchor="end" font-size="15" fill="#57606a">GitHub Actions workflow run: runners accept no inbound connections</text>
+
+  <!-- Arrows. -->
+  <g fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 190 200 L 190 71 L 352 71"/>
+    <path d="M 190 395 L 190 474 L 258 474"/>
+    <path d="M 738 474 L 828 474 L 828 362"/>
+    <path d="M 710 232 L 612 116"/>
+    <path d="M 710 290 L 594 122"/>
+    <path d="M 710 338 L 574 124"/>
+  </g>
+
+  <!-- The tunnel. -->
+  <rect x="356" y="18" width="290" height="106" rx="53" fill="#dafbe1" stroke="#2da44e" stroke-width="2.5"/>
+  <text x="501" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Pinggy TCP tunnel</text>
+  <text x="501" y="83" text-anchor="middle" font-size="15" fill="#424a53">a.pinggy.link:41234</text>
+  <text x="501" y="106" text-anchor="middle" font-size="15" fill="#424a53">public, outside GitHub</text>
+
+  <!-- The queue job. -->
+  <rect x="52" y="200" width="276" height="195" rx="8" fill="#f6f8fa" stroke="#57606a" stroke-width="2"/>
+  <text x="190" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Queue Job</text>
+  <rect x="79" y="250" width="222" height="52" rx="6" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
+  <text x="190" y="282" text-anchor="middle" font-size="16" fill="#1f2328">Valkey queue</text>
+  <rect x="79" y="318" width="222" height="52" rx="6" fill="#ffffff" stroke="#afb8c1" stroke-width="1.5"/>
+  <text x="190" y="350" text-anchor="middle" font-size="16" fill="#1f2328">OIDC gate</text>
+
+  <!-- The workers. -->
+  <g fill="#ffffff" stroke="#57606a" stroke-width="1.5">
+    <rect x="710" y="200" width="236" height="44" rx="6"/>
+    <rect x="710" y="258" width="236" height="44" rx="6"/>
+    <rect x="710" y="316" width="236" height="44" rx="6"/>
+  </g>
+  <g font-size="16" fill="#1f2328" text-anchor="middle">
+    <text x="828" y="228">Worker 1</text>
+    <text x="828" y="286">Worker 2</text>
+    <text x="828" y="344">Worker 3</text>
+  </g>
+
+  <!-- The artifact. -->
+  <rect x="262" y="438" width="474" height="72" rx="8" fill="#fff8c5" stroke="#d4a72c" stroke-width="2"/>
+  <text x="499" y="468" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2328">Workflow artifact</text>
+  <text x="499" y="493" text-anchor="middle" font-size="15" fill="#424a53">its name carries the tunnel's host and port</text>
+
+  <!-- Step numbers. -->
+  <g fill="#2da44e">
+    <circle cx="268" cy="71" r="13"/>
+    <circle cx="190" cy="434" r="13"/>
+    <circle cx="784" cy="474" r="13"/>
+    <circle cx="652" cy="206" r="13"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="268" y="76">1</text>
+    <text x="190" y="439">2</text>
+    <text x="784" y="479">3</text>
+    <text x="652" y="211">4</text>
+  </g>
+
+  <!-- The legend. -->
+  <g font-size="15" fill="#1f2328">
+    <text x="32" y="590">1. The queue job starts Valkey and opens the tunnel. 2. It uploads an artifact named after the tunnel's address.</text>
+    <text x="32" y="618">3. Workers list the run's artifacts. 4. They connect with an OIDC token and reserve tests.</text>
+  </g>
+</svg>
