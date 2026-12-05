@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs a ci-queue worker against the Redis server that the queue job hosts, as if it were an external Redis server
+# that every job can reach. This waits for one, and reports how long that took, to tell it apart from the test run.
+require 'ci/queue'
+require 'ci/queue/actions'
+
+started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+port = CI::Queue::Actions.passage_port
+waited = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+message = format('Waited %.1f seconds for Redis.', waited)
+puts message
+File.write(ENV['GITHUB_STEP_SUMMARY'], "#{message}\n", mode: 'a') if ENV['GITHUB_STEP_SUMMARY']
+
+system(
+  'minitest-queue', '--queue', "redis://127.0.0.1:#{port}", '--build', ENV.fetch('BUILD'),
+  '--worker', ENV.fetch('WORKER'), '--timeout', '600', 'run', '-Itest', *Dir['test/*_test.rb'].sort
+)
+exit($?.exitstatus || 1)

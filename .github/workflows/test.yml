@@ -62,6 +62,7 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - name: Run Tests From the Queue
-        run: bundle exec minitest-queue --queue actions:// --build "$BUILD" --worker ${{ matrix.entry.worker }} --timeout 600 run -Itest test/*_test.rb
+        run: bundle exec ruby bin/ci-queue-work
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          WORKER: ${{ matrix.entry.worker }}
