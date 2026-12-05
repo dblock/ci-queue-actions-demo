@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">The demo's 60 tests, one run each: in one job, 160.02s of tests and 181s of workflow; with ci-queue on three workers, slowest worker 59.23s and 87s.</title>
+  <rect width="640" height="230" fill="#ffffff"/>
+
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#1f2328">Demo Test Time in One Job and on Three Workers</text>
+  <text x="24" y="54" font-size="11.5" fill="#57606a">One run each; dark: slowest job's test time; light: workflow wall time</text>
+
+  <!-- The grid: two pixels a second. -->
+  <g stroke="#eaeef2" stroke-width="1.5">
+    <path d="M 168 80 V 190"/>
+    <path d="M 288 80 V 190"/>
+    <path d="M 408 80 V 190"/>
+    <path d="M 528 80 V 190"/>
+  </g>
+  <g font-size="11" fill="#57606a" text-anchor="middle">
+    <text x="168" y="210">0</text>
+    <text x="288" y="210">1m</text>
+    <text x="408" y="210">2m</text>
+    <text x="528" y="210">3m</text>
+  </g>
+
+  <!-- One job. -->
+  <text x="24" y="107" font-size="13" fill="#1f2328">one job</text>
+  <rect x="168" y="90" width="320" height="16" rx="4" fill="#4b5563"/>
+  <text x="496" y="103" font-size="12" font-weight="700" fill="#1f2328">160.02s</text>
+  <rect x="168" y="110" width="362" height="16" rx="4" fill="#c9cdd4"/>
+  <text x="538" y="123" font-size="12" fill="#1f2328">181s</text>
+
+  <!-- ci-queue. -->
+  <text x="24" y="161" font-size="13" fill="#1f2328">ci-queue</text>
+  <rect x="168" y="144" width="118" height="16" rx="4" fill="#2da44e"/>
+  <text x="294" y="157" font-size="12" font-weight="700" fill="#1f2328">59.23s</text>
+  <rect x="168" y="164" width="174" height="16" rx="4" fill="#9bd8a8"/>
+  <text x="350" y="177" font-size="12" fill="#1f2328">87s</text>
+</svg>
