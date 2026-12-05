@@ -21,7 +21,7 @@ Jobs in a workflow run cannot reach each other, so ci-queue normally needs a Red
 
 The test suite is fake: 60 tests in 12 files that only sleep, for 180 seconds in total. It is lopsided on purpose. One file holds half of the run time in five 18-second tests, another holds 40 seconds, and every test in the other ten files takes a second.
 
-<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 198s in one job, 173s with parallel_tests-ci on 3 shards, 141s with specbandit on 3 workers, 100s with ci-queue on 3 workers, 98s with ci-queue and an external Redis server, and 84s with bored-ci on 3 workers." width="640">
+<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 198s in one job, 173s with parallel_tests-ci on 3 shards, 141s with specbandit on 3 workers, 100s with ci-queue on 3 workers, 98s with ci-queue and an external Redis server, 94s with specbandit queueing single examples, and 84s with bored-ci on 3 workers." width="640">
 
 | Workflow | Branch | Jobs | Wall Time |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ The test suite is fake: 60 tests in 12 files that only sleep, for 180 seconds in
 | [specbandit](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47558625123), 3 workers and a queue job | [dblock/specbandit](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/specbandit) | 4 | 2m21s |
 | [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541400827), 3 workers and a queue job | [main](https://github.com/dblock/ci-queue-actions-demo/tree/main) | 4 | 1m40s |
 | [ci-queue with an external Redis server](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47556998346), 3 workers and a queue job | [dblock/ci-queue-redis](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/ci-queue-redis) | 4 | 1m38s |
+| [specbandit with `push --examples`](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47560078549), 3 workers and a queue job | [dblock/specbandit-examples](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/specbandit-examples) | 4 | 1m34s |
 | [bored-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47555074193), 3 workers and a coordinator job | [dblock/bored-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/bored-ci) | 4 | 1m24s |
 
 Each workflow ran once, so differences of a few seconds mean nothing. The difference that matters is between deciding who runs what before the tests start and deciding while they run.
@@ -37,6 +38,8 @@ Each workflow ran once, so differences of a few seconds mean nothing. The differ
 ### Handing Out Files
 
 [specbandit](https://github.com/factorialco/specbandit) keeps a queue in Redis too, but of files rather than tests. One worker took the 90-second file as its fourth and ran 105 seconds of tests, while the other two finished after 20 and 55 seconds. Its workers waited 12 to 17 seconds for Redis, so with a Redis server that is already there the tests would finish in about 1m58s.
+
+specbandit 1.4.0 cannot queue anything smaller than a file. [factorialco/specbandit#31](https://github.com/factorialco/specbandit/pull/31) adds `push --examples`, which queues single RSpec examples, and the [dblock/specbandit-examples](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/specbandit-examples) branch runs an RSpec copy of the same 60 tests with it. The three workers ran 19, 19 and 22 examples and finished within two seconds of each other, in 1m34s. They waited 11 to 12 seconds for Redis, so with a Redis server that is already there the tests would finish in about 1m22s.
 
 ### Without the Wait for Redis
 
