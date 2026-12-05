@@ -16,6 +16,6 @@ File.write(ENV['GITHUB_STEP_SUMMARY'], "#{message}\n", mode: 'a') if ENV['GITHUB
 
 system(
   'specbandit', 'work', '--key', ENV.fetch('BUILD'), '--redis-url', "redis://127.0.0.1:#{port}",
-  '--batch-size', '1', '--command', 'ruby -Itest bin/minitest', '--verbose'
+  '--adapter', 'rspec', '--batch-size', '1', '--verbose'
 )
 exit($?.exitstatus || 1)

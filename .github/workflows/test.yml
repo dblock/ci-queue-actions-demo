@@ -29,8 +29,8 @@ jobs:
       - name: Host the Queue
         id: host
         run: bundle exec ci-queue-actions host redis://localhost:6379
-      - name: Push the Test Files
-        run: bundle exec specbandit push --key "$BUILD" --pattern 'test/*_test.rb'
+      - name: Push the Examples
+        run: bundle exec specbandit push --key "$BUILD" --examples --pattern 'spec/*_spec.rb'
         env:
           RUBYOPT: -r./lib/io_ready
       - name: Publish the Address
@@ -64,7 +64,7 @@ jobs:
         with:
           ruby-version: '4.0'
           bundler-cache: true
-      - name: Run Test Files From the Queue
+      - name: Run Examples From the Queue
         run: bundle exec ruby bin/specbandit-work
         env:
           GITHUB_TOKEN: ${{ github.token }}
