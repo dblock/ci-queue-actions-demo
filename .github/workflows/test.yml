@@ -38,14 +38,9 @@ jobs:
         run: bundle exec minitest-queue --queue redis://localhost:6379 --build "$BUILD" --timeout 600 report
       - name: Keep the Queue Until the Workers Finish
         if: always()
-        timeout-minutes: 5
-        run: |
-          jobs="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs"
-          while gh api "$jobs" --jq '.jobs[] | select(.name | startswith("Worker")) | .status' | grep -qv completed; do
-            sleep 2
-          done
+        run: bundle exec ci-queue-actions wait
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Show the Log
         if: always()
         run: cat "$RUNNER_TEMP/ci-queue-actions.log"

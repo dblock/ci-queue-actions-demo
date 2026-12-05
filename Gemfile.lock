@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/dblock/ci-queue.git
-  revision: d3fd689ac7906e33ecf7ae4355b906e75f1ffb80
+  revision: 10a39d8268a39bfde763e437a424fb7466b7fec4
   branch: dblock/actions-queue
   glob: ruby/*.gemspec
   specs:
