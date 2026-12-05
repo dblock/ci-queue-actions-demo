@@ -29,13 +29,15 @@ jobs:
       - name: Host the Queue
         id: host
         run: bundle exec ci-queue-actions host redis://localhost:6379
+      - name: Push the Test Files
+        run: bundle exec specbandit push --key "$BUILD" --pattern 'test/*_test.rb'
+        env:
+          RUBYOPT: -r./lib/io_ready
       - name: Publish the Address
         uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.host.outputs.name }}
           path: ${{ steps.host.outputs.path }}
-      - name: Wait for the Workers
-        run: bundle exec minitest-queue --queue redis://localhost:6379 --build "$BUILD" --timeout 600 report
       - name: Keep the Queue Until the Workers Finish
         if: always()
         run: bundle exec ci-queue-actions wait
@@ -48,6 +50,7 @@ jobs:
   test:
     name: Worker ${{ matrix.entry.worker }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
@@ -61,7 +64,7 @@ jobs:
         with:
           ruby-version: '4.0'
           bundler-cache: true
-      - name: Run Tests From the Queue
-        run: bundle exec minitest-queue --queue actions:// --build "$BUILD" --worker ${{ matrix.entry.worker }} --timeout 600 run -Itest test/*_test.rb
+      - name: Run Test Files From the Queue
+        run: bundle exec ruby bin/specbandit-work
         env:
           GITHUB_TOKEN: ${{ github.token }}

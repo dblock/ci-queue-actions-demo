@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs the test files given as arguments in one process, which is the command that specbandit runs for each batch.
+files = ARGV.dup
+ARGV.clear
+files.each { |file| require File.expand_path(file) }
