@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Queue the Tests
-        uses: dblock/bored-ci@dblock/demo-build
+        uses: dblock/bored-ci@v0
         with:
           list: tests
 
@@ -36,6 +36,6 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - name: Run Tests From the Queue
-        uses: dblock/bored-ci@dblock/demo-build
+        uses: dblock/bored-ci@v0
         with:
           serve: minitest
