@@ -21,15 +21,16 @@ Jobs in a workflow run cannot reach each other, so ci-queue normally needs a Red
 
 The test suite is fake: 60 tests in 12 files that sleep for 180 seconds in total, so that only its timing matters. It is skewed on purpose: one file holds half of the run time in five 18-second tests, another holds 40 seconds, and the tests of the other ten files take a second each.
 
-<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 198s in one job, 173s with parallel_tests-ci on 3 shards, and 100s with ci-queue on 3 workers." width="640">
+<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 198s in one job, 173s with parallel_tests-ci on 3 shards, 111s with bored-ci on 3 workers, and 100s with ci-queue on 3 workers." width="640">
 
 | Workflow | Branch | Jobs | Wall Time |
 | --- | --- | --- | --- |
 | [One job](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541417653), `rake test` | [dblock/serial](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/serial) | 1 | 3m18s |
 | [parallel_tests-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541416831), 3 shards and a planning job | [dblock/parallel-tests-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/parallel-tests-ci) | 4 | 2m53s |
+| [bored-ci](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47542750160), 3 workers and a coordinator job | [dblock/bored-ci](https://github.com/dblock/ci-queue-actions-demo/tree/dblock/bored-ci) | 4 | 1m51s |
 | [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47541400827), 3 workers and a queue job | [main](https://github.com/dblock/ci-queue-actions-demo/tree/main) | 4 | 1m40s |
 
-[parallel_tests-ci](https://github.com/dblock/parallel_tests-ci) assigns whole files to shards before the tests start. Its run here is a cold one that groups files by size, because it only records timing history on the default branch, and it put both slow files in the same shard, which ran 141 seconds of tests. Timing history would separate them, but the slow file cannot be split, so no assignment of files gets a shard under 90 seconds of tests. ci-queue hands out single tests as workers ask for them, so the five long tests spread over the 3 workers without any history.
+[parallel_tests-ci](https://github.com/dblock/parallel_tests-ci) assigns whole files to shards before the tests start. Its run here is a cold one that groups files by size, because it only records timing history on the default branch, and it put both slow files in the same shard, which ran 141 seconds of tests. Timing history would separate them, but the slow file cannot be split, so no assignment of files gets a shard under 90 seconds of tests. [bored-ci](https://github.com/dblock/bored-ci) also hands out work as workers ask for it, but its tasks are test files, so its run is bound by the same slow file, alone on one worker. It uses `batch: time` and the timings of an earlier run; with the default `batch: auto` the two slow files landed in one batch and the run took 2m36s. ci-queue hands out single tests as workers ask for them, so the five long tests spread over the 3 workers without any history.
 
 ## Usage
 
