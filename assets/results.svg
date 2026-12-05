@@ -20,17 +20,17 @@
   </g>
 
   <!-- One job. -->
-  <text x="24" y="100" font-size="13" fill="#1f2328">one job</text>
+  <text x="24" y="100" font-size="12" fill="#1f2328">one job</text>
   <rect x="168" y="87" width="362" height="18" rx="4" fill="#4b5563"/>
   <text x="538" y="101" font-size="12" font-weight="700" fill="#1f2328">181s</text>
 
   <!-- parallel_tests-ci. -->
-  <text x="24" y="134" font-size="13" fill="#1f2328">parallel_tests-ci, 3 shards</text>
+  <text x="24" y="134" font-size="12" fill="#1f2328">parallel_tests-ci, 3 shards</text>
   <rect x="168" y="121" width="180" height="18" rx="4" fill="#9ca3af"/>
   <text x="356" y="135" font-size="12" font-weight="700" fill="#1f2328">90s</text>
 
   <!-- ci-queue. -->
-  <text x="24" y="168" font-size="13" fill="#1f2328">ci-queue, 3 workers</text>
+  <text x="24" y="168" font-size="12" fill="#1f2328">ci-queue, 3 workers</text>
   <rect x="168" y="155" width="200" height="18" rx="4" fill="#2da44e"/>
   <text x="376" y="169" font-size="12" font-weight="700" fill="#1f2328">100s</text>
 </svg>
