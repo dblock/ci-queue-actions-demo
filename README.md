@@ -21,12 +21,12 @@ Jobs in a workflow run cannot reach each other, so ci-queue normally needs a Red
 
 The test suite is fake: 60 tests in 12 files that sleep for 160 seconds in total, so that only its timing matters.
 
-<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 181s in one job, and 87s with ci-queue on three workers." width="640">
+<img src="assets/results.svg" alt="Workflow wall time for the demo's 60 tests, one run each: 181s in one job, and 87s with ci-queue on 3 workers." width="640">
 
 | Workflow | Jobs | Wall Time |
 | --- | --- | --- |
 | [Baseline](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534043735), `rake test` in one job | 1 | 3m01s |
-| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534669424), three workers and a queue job | 4 | 1m27s |
+| [ci-queue](https://github.com/dblock/ci-queue-actions-demo/actions/runs/47534669424), 3 workers and a queue job | 4 | 1m27s |
 
 ## Usage
 
