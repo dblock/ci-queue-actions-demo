@@ -19,6 +19,7 @@ jobs:
         with:
           list: find test -name '*_test.rb' | sort
           workers: 3
+          batch: time
 
   worker:
     name: Worker ${{ matrix.entry.worker }}
