@@ -6,19 +6,19 @@ class AccountsTest < Minitest::Test
   include Work
 
   def test_accounts_1
-    work 2
+    work 1
   end
 
   def test_accounts_2
-    work 3
+    work 1
   end
 
   def test_accounts_3
-    work 4
+    work 1
   end
 
   def test_accounts_4
-    work 5
+    work 1
   end
 
   def test_accounts_5

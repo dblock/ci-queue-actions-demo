@@ -6,19 +6,19 @@ class BillingTest < Minitest::Test
   include Work
 
   def test_billing_1
-    work 3
+    work 1
   end
 
   def test_billing_2
-    work 5
+    work 1
   end
 
   def test_billing_3
-    work 2
+    work 1
   end
 
   def test_billing_4
-    work 4
+    work 1
   end
 
   def test_billing_5

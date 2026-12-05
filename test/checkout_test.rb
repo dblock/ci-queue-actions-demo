@@ -6,19 +6,19 @@ class CheckoutTest < Minitest::Test
   include Work
 
   def test_checkout_1
-    work 5
+    work 1
   end
 
   def test_checkout_2
-    work 4
+    work 1
   end
 
   def test_checkout_3
-    work 3
+    work 1
   end
 
   def test_checkout_4
-    work 2
+    work 1
   end
 
   def test_checkout_5
