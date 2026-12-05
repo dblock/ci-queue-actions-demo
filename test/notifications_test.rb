@@ -6,19 +6,19 @@ class NotificationsTest < Minitest::Test
   include Work
 
   def test_notifications_1
-    work 3
+    work 1
   end
 
   def test_notifications_2
-    work 5
+    work 1
   end
 
   def test_notifications_3
-    work 2
+    work 1
   end
 
   def test_notifications_4
-    work 4
+    work 1
   end
 
   def test_notifications_5
